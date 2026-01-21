@@ -1,0 +1,92 @@
+INSERT INTO publishers (name, address, phone) VALUES
+('Penguin Random House', '1745 Broadway, New York, NY 10019', '212-782-9000'),
+('HarperCollins', '195 Broadway, New York, NY 10007', '212-207-7000'),
+('Simon & Schuster', '1230 Avenue of the Americas, New York, NY 10020', '212-698-7000'),
+('Macmillan', '120 Broadway, New York, NY 10271', '646-307-5151'),
+('Hachette Book Group', '1290 Avenue of the Americas, New York, NY 10104', '212-364-1100');
+
+INSERT INTO authors (name) VALUES
+('J.K. Rowling'),
+('Stephen King'),
+('George R.R. Martin'),
+('J.R.R. Tolkien'),
+('Agatha Christie'),
+('Dan Brown'),
+('Margaret Atwood'),
+('Yuval Noah Harari'),
+('Michelle Obama'),
+('Malcolm Gladwell');
+
+INSERT INTO books (isbn, title, publisher_id, publication_year, price, category, stock, threshold) VALUES
+('9780062316097', 'Sapiens: A Brief History of Humankind', 1, 2015, 24.99, 'Science', 25, 5),
+('9780062316110', 'Homo Deus: A Brief History of Tomorrow', 1, 2017, 28.99, 'Science', 18, 5),
+('9780316478526', 'Outliers: The Story of Success', 4, 2008, 18.99, 'Science', 32, 5),
+('9780307277679', 'The Da Vinci Code', 2, 2003, 16.99, 'Art', 42, 10),
+('9781408855652', 'Harry Potter and the Philosopher''s Stone', 1, 1997, 12.99, 'Art', 55, 15),
+('9780061122415', 'The Alchemist', 2, 1988, 14.99, 'Religion', 28, 5),
+('9780061120084', 'The Little Prince', 2, 1943, 10.99, 'Religion', 37, 10),
+('9780553103540', 'A Game of Thrones', 3, 1996, 22.99, 'History', 15, 5),
+('9780547928227', 'The Hobbit', 4, 1937, 15.99, 'History', 23, 5),
+('9780345806789', 'The Shining', 5, 1977, 19.99, 'Geography', 30, 5),
+('9781501173219', 'Becoming', 1, 2018, 32.99, 'Geography', 40, 10),
+('9780385490818', 'The Handmaid''s Tale', 4, 1985, 17.99, 'Geography', 22, 5);
+
+INSERT INTO book_authors (isbn, author_id) VALUES
+('9780062316097', 8),
+('9780062316110', 8),
+('9780316478526', 10),
+('9780307277679', 6),
+('9781408855652', 1),
+('9780061122415', 5),
+('9780061120084', 5),
+('9780553103540', 3),
+('9780547928227', 4),
+('9780345806789', 2),
+('9781501173219', 9),
+('9780385490818', 7);
+
+INSERT INTO users (username, password, first_name, last_name, email, phone, address, role) VALUES
+('admin', 'admin123', 'John', 'Smith', 'admin@bookstore.com', '555-0101', '123 Admin St, New York, NY', 'ADMIN'),
+('manager', 'manager123', 'Sarah', 'Johnson', 'manager@bookstore.com', '555-0102', '456 Manager Ave, New York, NY', 'ADMIN'),
+('customer1', 'cust123', 'Michael', 'Brown', 'michael.brown@email.com', '555-0201', '789 Customer Rd, Brooklyn, NY', 'CUSTOMER'),
+('customer2', 'cust456', 'Emily', 'Davis', 'emily.davis@email.com', '555-0202', '101 Park Ave, Manhattan, NY', 'CUSTOMER'),
+('customer3', 'cust789', 'Robert', 'Wilson', 'robert.wilson@email.com', '555-0203', '202 Broadway, Queens, NY', 'CUSTOMER'),
+('alicej', 'alice123', 'Alice', 'Johnson', 'alice.j@email.com', '555-0204', '303 Fifth Ave, New York, NY', 'CUSTOMER'),
+('booklover', 'lovebooks', 'David', 'Miller', 'david.miller@email.com', '555-0205', '404 Reading St, Bronx, NY', 'CUSTOMER');
+
+INSERT INTO customer_orders (user_id, order_date, total_price) VALUES
+(3, '2025-11-10', 67.96),
+(4, '2025-11-15', 32.99),
+(5, '2025-11-20', 83.97),
+(3, '2025-11-25', 24.99),
+(6, '2025-10-05', 45.98),
+(7, '2025-10-15', 68.97),
+(3, CURDATE(), 52.97),
+(4, CURDATE(), 19.99),
+(5, DATE_SUB(CURDATE(), INTERVAL 5 DAY), 37.98);
+
+INSERT INTO order_items (order_id, isbn, quantity, price) VALUES
+(1, '9781408855652', 2, 12.99),
+(1, '9780061122415', 1, 14.99),
+(1, '9780547928227', 1, 15.99),
+(2, '9781501173219', 1, 32.99),
+(3, '9780062316097', 1, 24.99),
+(3, '9780062316110', 1, 28.99),
+(3, '9780316478526', 1, 18.99),
+(3, '9780345806789', 1, 11.00),
+(4, '9780062316097', 1, 24.99),
+(5, '9780307277679', 2, 16.99),
+(5, '9780061120084', 1, 10.99),
+(6, '9780553103540', 1, 22.99),
+(6, '9780547928227', 1, 15.99),
+(6, '9780385490818', 1, 17.99),
+(7, '9780062316110', 1, 28.99),
+(7, '9780345806789', 1, 19.99),
+(8, '9780345806789', 1, 19.99),
+(9, '9780061122415', 2, 14.99);
+
+INSERT INTO publisher_orders (isbn, quantity, status, order_date) VALUES
+('9780553103540', 10, 'PENDING', '2025-12-20'),
+('9780385490818', 10, 'PENDING', '2025-12-22'),
+('9780062316097', 10, 'CONFIRMED', '2025-12-01'),
+('9781408855652', 20, 'CONFIRMED', '2025-12-05');
